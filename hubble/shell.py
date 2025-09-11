@@ -36,7 +36,7 @@ except ImportError:
 log = logging.getLogger(__name__)
 
 
-class Env(dict):
+class Env():
     """ A dict() collection of Pair() objects """
 
     class Pair():
