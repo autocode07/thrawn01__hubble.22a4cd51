@@ -70,16 +70,6 @@ class Env(dict):
         for key, pair in envs.items():
             self[key] = pair
 
-    def add(self, envs, section=None):
-        """ Adds or removes items in the dict 'envs' to the collection """
-        for key, value in envs.items():
-            # if the value is empty
-            if empty(value):
-                # Delete the key from the env
-                self.delete(key)
-            # else add it
-            self.set(key, value, section, key.isupper())
-
     def eval(self):
         """ Exapand all the ${variable} directives in the collection """
         for key, pair in self.items():
